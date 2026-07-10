@@ -11,11 +11,10 @@ echo "🎙  Claude Voice, powered by Speechify"
 echo
 
 mkdir -p "$SKILL_DIR" "$VOICE_DIR"
-cp "$REPO_DIR/skill/claude-voice/SKILL.md" "$SKILL_DIR/SKILL.md"
-cp "$REPO_DIR/scripts/speechify.py" "$VOICE_DIR/speechify.py"
-chmod +x "$VOICE_DIR/speechify.py"
-echo "✓ Skill installed to $SKILL_DIR"
-echo "✓ Player installed to $VOICE_DIR/speechify.py"
+cp "$REPO_DIR/skills/claude-voice/SKILL.md" "$SKILL_DIR/SKILL.md"
+cp "$REPO_DIR/skills/claude-voice/speechify.py" "$SKILL_DIR/speechify.py"
+chmod +x "$SKILL_DIR/speechify.py"
+echo "✓ Skill and player installed to $SKILL_DIR"
 
 if [ -s "$VOICE_DIR/speechify_key" ]; then
   echo "✓ Existing Speechify API key found, keeping it"

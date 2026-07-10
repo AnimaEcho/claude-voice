@@ -1,0 +1,19 @@
+{
+  "name": "animaecho",
+  "owner": {
+    "name": "AnimaEcho"
+  },
+  "description": "AnimaEcho skills for Claude Code",
+  "plugins": [
+    {
+      "name": "claude-voice",
+      "source": "./",
+      "displayName": "Claude Voice",
+      "description": "A skill that gives Claude Code a voice. Lifelike TTS with expressions, powered by Speechify.",
+      "homepage": "https://github.com/AnimaEcho/claude-voice",
+      "license": "MIT",
+      "keywords": ["voice", "tts", "text-to-speech", "speechify", "audio"],
+      "category": "productivity"
+    }
+  ]
+}

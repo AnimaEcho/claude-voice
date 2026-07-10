@@ -38,7 +38,20 @@ to you.
 
 1. Get a Speechify API key at [platform.speechify.ai](https://platform.speechify.ai/)
 
-2. Install:
+2. Install from the Claude Code plugin marketplace. Inside Claude Code, run:
+
+   ```
+   /plugin marketplace add AnimaEcho/claude-voice
+   /plugin install claude-voice@animaecho
+   ```
+
+   Then save your API key (one time):
+
+   ```bash
+   mkdir -p ~/.claude/voice && printf '%s' 'YOUR_KEY' > ~/.claude/voice/speechify_key && chmod 600 ~/.claude/voice/speechify_key
+   ```
+
+   Prefer a manual install? Clone and run the script instead:
 
    ```bash
    git clone https://github.com/AnimaEcho/claude-voice.git
@@ -46,8 +59,7 @@ to you.
    ./install.sh
    ```
 
-   The installer copies the skill into `~/.claude/skills/`, the player into
-   `~/.claude/voice/`, and asks for your API key.
+   It copies the skill into `~/.claude/skills/` and asks for your API key.
 
 3. In Claude Code:
 
@@ -77,7 +89,7 @@ preview and switch, or browse the full Speechify catalog of about 1000 voices.
 Give the voice a mood. Set a default in settings, or use one on the fly:
 
 ```bash
-python3 ~/.claude/voice/speechify.py --voice dorian --emotion cheerful "Ship it!"
+python3 ~/.claude/skills/claude-voice/speechify.py --voice dorian --emotion cheerful "Ship it!"
 ```
 
 `cheerful` · `calm` · `warm` · `energetic` · `bright` · `relaxed` ·
@@ -102,9 +114,9 @@ all chunks synthesize in parallel via the Speechify API
 playback starts on the first chunk while the rest finish
 ```
 
-The skill lives in `~/.claude/skills/claude-voice/SKILL.md` and the player in
-`~/.claude/voice/speechify.py`. Configuration is two tiny files next to it:
-`speechify_key` (your API key) and `config.json` (voice and expression).
+The skill and the player live side by side in the skill folder. Configuration
+is two tiny files in `~/.claude/voice/`: `speechify_key` (your API key) and
+`config.json` (voice and expression).
 
 ## Requirements
 

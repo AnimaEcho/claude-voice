@@ -5,8 +5,10 @@ description: Give Claude a voice. Reads the latest reply out loud with lifelike 
 
 # Claude Voice, powered by Speechify
 
-Speak text out loud through the Speechify TTS API using the player script at
-`~/.claude/voice/speechify.py`.
+Speak text out loud through the Speechify TTS API using the player script
+`speechify.py` that ships **next to this SKILL.md**. Build its absolute path
+from the "Base directory for this skill" shown when this skill is invoked.
+The examples below write that path as `<skill_dir>/speechify.py`.
 
 ## Routing
 
@@ -25,13 +27,13 @@ Speak text out loud through the Speechify TTS API using the player script at
    apostrophes and quotes never break the shell:
 
    ```bash
-   python3 ~/.claude/voice/speechify.py <<'VOICE_EOF'
+   python3 <skill_dir>/speechify.py <<'VOICE_EOF'
    <the cleaned plain text here>
    VOICE_EOF
    ```
 
 3. One time overrides: `--voice <voice_id>` and `--emotion <emotion>` flags,
-   for example `python3 ~/.claude/voice/speechify.py --voice dorian --emotion cheerful <<'VOICE_EOF' ...`.
+   for example `python3 <skill_dir>/speechify.py --voice dorian --emotion cheerful <<'VOICE_EOF' ...`.
 4. After it finishes, reply with one short confirmation line.
 
 If the script exits with a missing key error, tell the user to get an API key
@@ -68,7 +70,7 @@ Flow:
 3. Save the user's choice to `~/.claude/voice/config.json`:
 
    ```bash
-   printf '%s' '{"voice_id": "sabrina", "emotion": null}' > ~/.claude/voice/config.json
+   mkdir -p ~/.claude/voice && printf '%s' '{"voice_id": "sabrina", "emotion": null}' > ~/.claude/voice/config.json
    ```
 
    Use the chosen voice id, and either `null` or a quoted emotion string.
