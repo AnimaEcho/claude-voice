@@ -65,11 +65,13 @@ to you.
 
    ```
    /claude-voice            read the latest reply out loud
+   /read-aloud              same thing, shorter to type
    /claude-voice settings   pick a voice and expression
    /claude-voice hello!     speak any text you give it
    ```
 
-   You can also just say "read that aloud" and Claude will know what to do.
+   `/read-aloud` is a convenience alias for `/claude-voice`. You can also just
+   say "read that aloud" and Claude will know what to do.
 
 ## Voices
 
