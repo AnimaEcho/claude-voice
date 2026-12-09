@@ -45,10 +45,11 @@ to you.
    /plugin install claude-voice@animaecho
    ```
 
-   Then save your API key (one time):
+   Then save your API key once (prompts silently with `0600` permissions so
+   your key never lands in shell history):
 
    ```bash
-   mkdir -p ~/.claude/voice && printf '%s' 'YOUR_KEY' > ~/.claude/voice/speechify_key && chmod 600 ~/.claude/voice/speechify_key
+   (umask 077 && mkdir -p ~/.claude/voice && printf 'Speechify API key: ' && IFS= read -rs k && echo && printf '%s' "$k" > ~/.claude/voice/speechify_key && unset k)
    ```
 
    Prefer a manual install? Clone and run the script instead:
@@ -59,7 +60,8 @@ to you.
    ./install.sh
    ```
 
-   It copies the skill into `~/.claude/skills/` and asks for your API key.
+   It copies the skill into `~/.claude/skills/claude-voice/`, installs the
+   `/read-aloud` command into `~/.claude/commands/`, and asks for your API key.
 
 3. In Claude Code:
 
