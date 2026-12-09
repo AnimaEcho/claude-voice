@@ -6,7 +6,8 @@ argument-hint: "[optional text to speak instead of the last reply]"
 # Read Aloud, powered by Speechify
 
 Speak text out loud through the Speechify TTS API using the player script that
-ships with this plugin at `${CLAUDE_PLUGIN_ROOT}/skills/claude-voice/speechify.py`.
+ships with this plugin at `${CLAUDE_PLUGIN_ROOT}/skills/claude-voice/speechify.py`,
+falling back to `~/.claude/skills/claude-voice/speechify.py` for manual installs.
 
 This is a convenience alias for the Claude Voice skill. It behaves exactly like
 `/claude-voice`.
@@ -23,12 +24,15 @@ This is a convenience alias for the Claude Voice skill. It behaves exactly like
    blocks, markdown symbols, URLs, tables, and list markers. Keep it as clean
    sentences that sound good read aloud.
 2. Run the player, passing the text on **stdin** via a quoted heredoc so
-   apostrophes and quotes never break the shell:
+   apostrophes and quotes never break the shell (if the text contains the
+   delimiter line, choose a unique delimiter):
 
    ```bash
-   python3 "${CLAUDE_PLUGIN_ROOT}/skills/claude-voice/speechify.py" <<'VOICE_EOF'
+   PLAYER="${CLAUDE_PLUGIN_ROOT:+$CLAUDE_PLUGIN_ROOT/skills/claude-voice/speechify.py}"
+   [ -n "$PLAYER" ] && [ -f "$PLAYER" ] || PLAYER="$HOME/.claude/skills/claude-voice/speechify.py"
+   python3 "$PLAYER" <<'CLAUDE_VOICE_EOF'
    <the cleaned plain text here>
-   VOICE_EOF
+   CLAUDE_VOICE_EOF
    ```
 
 3. The player reads the saved voice and expression from
@@ -37,10 +41,11 @@ This is a convenience alias for the Claude Voice skill. It behaves exactly like
 4. After it finishes, reply with one short confirmation line.
 
 If the script exits with a missing key error, tell the user to get an API key
-at https://platform.speechify.ai/ and save it with:
+at https://platform.speechify.ai/ and save it without recording it in shell
+history:
 
 ```bash
-mkdir -p ~/.claude/voice && printf '%s' 'THEIR_KEY' > ~/.claude/voice/speechify_key && chmod 600 ~/.claude/voice/speechify_key
+(umask 077 && mkdir -p ~/.claude/voice && printf 'Speechify API key: ' && IFS= read -rs k && echo && printf '%s' "$k" > ~/.claude/voice/speechify_key && unset k)
 ```
 
 ## Notes

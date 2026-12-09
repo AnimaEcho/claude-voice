@@ -24,23 +24,25 @@ The examples below write that path as `<skill_dir>/speechify.py`.
    blocks, markdown symbols, URLs, tables, and list markers. Keep it as clean
    sentences that sound good read aloud.
 2. Run the player, passing the text on **stdin** via a quoted heredoc so
-   apostrophes and quotes never break the shell:
+   apostrophes and quotes never break the shell (if the text contains the
+   delimiter line, choose a unique delimiter):
 
    ```bash
-   python3 <skill_dir>/speechify.py <<'VOICE_EOF'
+   python3 <skill_dir>/speechify.py <<'CLAUDE_VOICE_EOF'
    <the cleaned plain text here>
-   VOICE_EOF
+   CLAUDE_VOICE_EOF
    ```
 
 3. One time overrides: `--voice <voice_id>` and `--emotion <emotion>` flags,
-   for example `python3 <skill_dir>/speechify.py --voice dorian --emotion cheerful <<'VOICE_EOF' ...`.
+   for example `python3 <skill_dir>/speechify.py --voice dorian --emotion cheerful <<'CLAUDE_VOICE_EOF' ...`.
 4. After it finishes, reply with one short confirmation line.
 
 If the script exits with a missing key error, tell the user to get an API key
-at https://platform.speechify.ai/ and save it with:
+at https://platform.speechify.ai/ and save it without recording it in shell
+history:
 
 ```bash
-mkdir -p ~/.claude/voice && printf '%s' 'THEIR_KEY' > ~/.claude/voice/speechify_key && chmod 600 ~/.claude/voice/speechify_key
+(umask 077 && mkdir -p ~/.claude/voice && printf 'Speechify API key: ' && IFS= read -rs k && echo && printf '%s' "$k" > ~/.claude/voice/speechify_key && unset k)
 ```
 
 ## Settings
